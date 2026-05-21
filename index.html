@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ya Hayati 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to bottom,#7ea4ff,#b7cbff,#dfe8ff);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#08153d;
+    position:relative;
+}
+
+/* STARS */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:float 6s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+        opacity:0.4;
+    }
+
+    50%{
+        transform:translateY(-20px);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(0px);
+        opacity:0.4;
+    }
+}
+
+.container{
+    width:90%;
+    max-width:950px;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* INTRO */
+
+.intro{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.45);
+    border-radius:35px;
+    padding:90px 35px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.intro h1{
+    font-family:'Playfair Display',serif;
+    font-size:4rem;
+    color:#08153d;
+    margin-bottom:20px;
+    text-shadow:0 2px 10px rgba(255,255,255,0.5);
+}
+
+.intro p{
+    font-size:1.1rem;
+    color:#10204f;
+}
+
+.start-btn{
+    margin-top:35px;
+    padding:18px 45px;
+    border:none;
+    border-radius:50px;
+    background:#1739a8;
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.start-btn:hover{
+    transform:scale(1.06);
+    background:#2449c4;
+}
+
+/* QUIZ */
+
+.quiz-box{
+    display:none;
+    margin-top:40px;
+    background:rgba(255,255,255,0.32);
+    backdrop-filter:blur(12px);
+    border-radius:35px;
+    padding:45px;
+    border:1px solid rgba(255,255,255,0.4);
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+.progress{
+    text-align:center;
+    margin-bottom:25px;
+    font-weight:600;
+    color:#2847b8;
+}
+
+.question{
+    font-size:2rem;
+    font-weight:700;
+    color:#08153d;
+    margin-bottom:30px;
+    line-height:1.5;
+}
+
+.option{
+    background:rgba(255,255,255,0.7);
+    border:2px solid rgba(255,255,255,0.5);
+    padding:18px;
+    border-radius:18px;
+    margin-bottom:18px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:1rem;
+    font-weight:500;
+    color:#10204f;
+}
+
+.option:hover{
+    transform:translateX(6px);
+    background:white;
+}
+
+.correct{
+    background:#d7ffe5;
+    border-color:#7ff0aa;
+}
+
+.wrong{
+    background:#ffe0e0;
+    border-color:#ff9696;
+}
+
+.feedback{
+    margin-top:20px;
+    font-weight:600;
+    font-size:1rem;
+    color:#1739a8;
+}
+
+/* FINAL PAGE */
+
+.final-page{
+    display:none;
+    margin-top:40px;
+    background:rgba(255,255,255,0.28);
+    backdrop-filter:blur(12px);
+    border-radius:35px;
+    padding:50px 30px;
+    border:1px solid rgba(255,255,255,0.45);
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.final-page h1{
+    text-align:center;
+    font-size:4rem;
+    font-family:'Playfair Display',serif;
+    margin-bottom:10px;
+    color:#08153d;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:1.1rem;
+    margin-bottom:40px;
+    color:#10204f;
+}
+
+.card{
+    background:rgba(255,255,255,0.65);
+    border-radius:28px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid rgba(255,255,255,0.6);
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#1739a8;
+    font-size:1.5rem;
+}
+
+.card p{
+    line-height:2;
+    color:#08153d;
+    font-size:1rem;
+}
+
+.cat-img{
+    width:100%;
+    border-radius:20px;
+    margin-top:15px;
+}
+
+.bottom-text{
+    text-align:center;
+    margin-top:30px;
+    font-size:1.5rem;
+    color:#1739a8;
+    font-style:italic;
+    font-weight:600;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .intro h1,
+    .final-page h1{
+        font-size:2.5rem;
+    }
+
+    .question{
+        font-size:1.5rem;
+    }
+
+    .quiz-box{
+        padding:30px 20px;
+    }
+
+    .intro{
+        padding:70px 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <!-- INTRO -->
+
+    <div class="intro" id="intro">
+
+        <h1>
+            Only Ya Hayati can enter this place 💙
+        </h1>
+
+        <p>
+            Answer the questions correctly to unlock your surprise ✨
+        </p>
+
+        <button class="start-btn" onclick="startQuiz()">
+            Start Quiz ✨
+        </button>
+
+    </div>
+
+    <!-- QUIZ -->
+
+    <div class="quiz-box" id="quizBox">
+
+        <div class="progress" id="progress"></div>
+
+        <div class="question" id="question"></div>
+
+        <div id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+    </div>
+
+    <!-- FINAL PAGE -->
+
+    <div class="final-page" id="finalPage">
+
+        <h1>
+            Welcome home, Ya Hayati 💙
+        </h1>
+
+        <p class="subtitle">
+            You really do know me so well ✨
+        </p>
+
+        <div class="card">
+
+            <h2>💌 A Message For You</h2>
+
+            <p>
+                Dear hayati, happiest birthday to you. I want you to know that youre the greatest person i have ever met in my life. You mean everything to me and i cant wait for the day to come when we finally meet. I know that you don’t like birthdays, they only bring bad memories to you, but there will be a time when those memories are nothing compared to one good memory of us together. I’ll always support everything you do and make sure that you feel safe and comfortable with your decisions in life. I love you so much, before, now and forever. 💙💙💙
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🐱 Just For You</h2>
+
+            <img src="cute cat.jpeg" class="cat-img">
+
+        </div>
+
+        <div class="card">
+
+            <h2>💙 Things I Love About You</h2>
+
+            <p>
+                I love you when you comfort me during my toughest times, i love you when you appreciate the little things i do. i love you when you get so passionate about showing me things that you love. I love these cute moments of you showing sm affection to me. i love you when you talk things out to me even when it’s a sensitive topic. i love you when you teach me how to become an actual man. i love every version of you. i love you when youre just you. you bring sm light into my life and i cant wait to see you.
+            </p>
+
+        </div>
+
+        <div class="bottom-text">
+            ♡ main tumse pyar karta hu ♡
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+    question:"When did we confess our love to each other?",
+    options:[
+        "14th October 2024",
+        "24th November 2024",
+        "3rd December 2024",
+        "1st January 2025"
+    ],
+    answer:"24th November 2024"
+},
+
+{
+    question:"Where did we find each other?",
+    options:[
+        "Twitter",
+        "TikTok",
+        "Instagram",
+        "Discord"
+    ],
+    answer:"Instagram"
+},
+
+{
+    question:"What was the first movie that we watched together?",
+    options:[
+        "Yeh Jawaani Hai Deewani",
+        "Aashiqui",
+        "Zindagi Na Milegi Dobara",
+        "Interstellar"
+    ],
+    answer:"Interstellar"
+},
+
+{
+    question:"How do we refer to each other the most?",
+    options:[
+        "Love",
+        "Darling",
+        "Baby",
+        "Habibi"
+    ],
+    answer:"Baby"
+},
+
+{
+    question:"What is my full name?",
+    options:[
+        "Mohamed Isa Bin Mohamad",
+        "Mohamed Bin Mohamad Isa",
+        "Mohd Isa Bin Mohamed",
+        "Muhammad Mohamad Isa"
+    ],
+    answer:"Mohamed Bin Mohamad Isa"
+}
+
+];
+
+let currentQuestion = 0;
+
+function startQuiz(){
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("quizBox").style.display = "block";
+
+    loadQuestion();
+}
+
+function loadQuestion(){
+
+    const current = quizData[currentQuestion];
+
+    document.getElementById("progress").innerHTML =
+    `Question ${currentQuestion + 1} of ${quizData.length}`;
+
+    document.getElementById("question").innerHTML =
+    current.question;
+
+    const optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    document.getElementById("feedback").innerHTML = "";
+
+    current.options.forEach(option => {
+
+        const button = document.createElement("div");
+
+        button.classList.add("option");
+
+        button.innerText = option;
+
+        button.onclick = () => checkAnswer(button, option);
+
+        optionsDiv.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(button, selected){
+
+    const correct = quizData[currentQuestion].answer;
+
+    if(selected.toLowerCase() === correct.toLowerCase()){
+
+        button.classList.add("correct");
+
+        document.getElementById("feedback").innerHTML =
+        "Correct 💙";
+
+        setTimeout(() => {
+
+            currentQuestion++;
+
+            if(currentQuestion < quizData.length){
+
+                loadQuestion();
+
+            } else {
+
+                document.getElementById("quizBox").style.display = "none";
+
+                document.getElementById("finalPage").style.display = "block";
+
+                window.scrollTo({
+                    top:0,
+                    behavior:"smooth"
+                });
+
+            }
+
+        },1200);
+
+    }
+
+    else{
+
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").innerHTML =
+        "Wrong answer 😭 fake girlfriend detected";
+
+    }
+
+}
+
+/* STARS */
+
+const starsContainer = document.querySelector(".stars");
+
+for(let i = 0; i < 80; i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.animationDuration =
+    (Math.random() * 3 + 3) + "s";
+
+    starsContainer.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
